@@ -13,6 +13,31 @@ from datetime import datetime
 
 st.set_page_config(page_title="Indicadores SCH - Avanzado", page_icon="📈", layout="wide")
 
+# === AUTENTICACIÓN SIMPLE ===
+def check_password():
+    """Control de acceso con contraseña"""
+    if "password_correct" not in st.session_state:
+        st.session_state.password_correct = False
+    
+    if not st.session_state.password_correct:
+        st.markdown("### 🔒 Acceso Restringido")
+        pwd = st.text_input("Ingresa contraseña:", type="password", placeholder="")
+        
+        if pwd:
+            if pwd == "indicadores2025":  # Cambia esta contraseña
+                st.session_state.password_correct = True
+                st.rerun()
+            else:
+                st.error("❌ Contraseña incorrecta")
+                st.stop()
+        else:
+            st.info("Ingresa tu contraseña para acceder")
+            st.stop()
+
+check_password()
+
+# === FIN AUTENTICACIÓN ===
+
 st.title("📈 Indicadores SCH - Análisis Avanzado")
 st.markdown("Comparativas, variaciones, tendencias y KPIs")
 
