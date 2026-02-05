@@ -1,0 +1,14 @@
+# Streamlit app
+.streamlit/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.env
+.venv
+venv/
+env/
+.DS_Store
+*.xlsx
